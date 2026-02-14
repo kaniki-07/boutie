@@ -1,12 +1,51 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import FloatingHearts from "@/components/FloatingHearts";
+import PhotoSpot from "@/components/PhotoSpot";
+import HeartButton from "@/components/HeartButton";
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="relative min-h-screen overflow-hidden"
+      style={{
+        background: "linear-gradient(160deg, hsl(var(--valentine-deep)), hsl(var(--primary)), hsl(var(--valentine-pink)), hsl(var(--valentine-blush)))",
+      }}
+    >
+      <FloatingHearts />
+
+      <main className="relative z-10 max-w-5xl mx-auto px-4 py-12 md:py-20">
+        {/* Title */}
+        <header className="text-center mb-12">
+          <h1 className="text-5xl md:text-7xl font-cursive text-primary-foreground drop-shadow-lg mb-3">
+            Happy Valentine's Day
+          </h1>
+          <p className="text-lg md:text-xl text-primary-foreground/80 italic">
+            A collection of our most beautiful moments
+          </p>
+        </header>
+
+        {/* Top row - 3 photos */}
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 mb-6">
+          {[0, 1, 2].map((i) => (
+            <PhotoSpot key={i} index={i} />
+          ))}
+        </div>
+
+        {/* Heart button */}
+        <HeartButton />
+
+        {/* Bottom row - 3 photos */}
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 mt-6">
+          {[3, 4, 5].map((i) => (
+            <PhotoSpot key={i} index={i} />
+          ))}
+        </div>
+
+        {/* Footer */}
+        <footer className="text-center mt-16 pb-8">
+          <p className="font-cursive text-3xl text-primary-foreground/70">
+            Forever & Always
+          </p>
+        </footer>
+      </main>
     </div>
   );
 };
