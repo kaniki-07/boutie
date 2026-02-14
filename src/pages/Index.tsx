@@ -4,9 +4,11 @@ import HeartButton from "@/components/HeartButton";
 
 const Index = () => {
   return (
-    <div className="relative min-h-screen overflow-hidden"
+    <div
+      className="relative min-h-screen overflow-hidden"
       style={{
-        background: "linear-gradient(160deg, hsl(var(--valentine-deep)), hsl(var(--primary)), hsl(var(--valentine-pink)), hsl(var(--valentine-blush)))",
+        background:
+          "linear-gradient(160deg, hsl(var(--valentine-deep)), hsl(var(--primary)), hsl(var(--valentine-pink)), hsl(var(--valentine-blush)))",
       }}
     >
       <FloatingHearts />
@@ -24,8 +26,8 @@ const Index = () => {
 
         {/* Top row - 3 photos */}
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 mb-6">
-          {[0, 1, 2].map((i) => (
-            <PhotoSpot key={i} index={i} />
+          {["/1.jpg", "/2.jpg", "/3.jpg"].map((src, ind) => (
+            <PhotoSpot key={ind} index={ind} src={src} />
           ))}
         </div>
 
@@ -34,8 +36,8 @@ const Index = () => {
 
         {/* Bottom row - 3 photos */}
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 mt-6">
-          {[3, 4, 5].map((i) => (
-            <PhotoSpot key={i} index={i} />
+          {["/4.jpg", "/5.jpg", "/6.jpg"].map((src, ind) => (
+            <PhotoSpot key={ind} index={ind + 3} src={src} />
           ))}
         </div>
 

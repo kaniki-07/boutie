@@ -2,7 +2,7 @@ import { useState, useCallback } from "react";
 import { Heart } from "lucide-react";
 
 const LOVE_MESSAGE =
-  "Every moment with you is a gift. You are my forever Valentine. I love you more than words can say. ❤️";
+  "Hbiba dyali boutie ❤️, every moment with you is a treasure. You light up my life and fill my heart with joy. I love you more than words can express, and I'm so grateful to have you by my side. Forever yours.";
 
 const HeartButton = () => {
   const [revealed, setRevealed] = useState(false);
@@ -38,11 +38,13 @@ const HeartButton = () => {
         <span
           key={h.id}
           className="absolute text-primary text-lg pointer-events-none z-10"
-          style={{
-            "--tx": h.tx,
-            "--ty": h.ty,
-            animation: "mini-heart-float 1.2s ease-out forwards",
-          } as React.CSSProperties}
+          style={
+            {
+              "--tx": h.tx,
+              "--ty": h.ty,
+              animation: "mini-heart-float 1.2s ease-out forwards",
+            } as React.CSSProperties
+          }
         >
           ♥
         </span>
@@ -67,7 +69,9 @@ const HeartButton = () => {
             className="w-20 h-20 text-primary fill-primary drop-shadow-lg transition-transform duration-300
               group-hover:scale-110 cursor-pointer"
             style={{
-              animation: bursting ? "none" : "pulse-heart 1.5s ease-in-out infinite",
+              animation: bursting
+                ? "none"
+                : "pulse-heart 1.5s ease-in-out infinite",
               filter: "drop-shadow(0 0 12px hsl(var(--valentine-rose) / 0.5))",
             }}
           />
@@ -83,7 +87,7 @@ const HeartButton = () => {
           className="max-w-lg text-center px-6"
           style={{ animation: "typewriter-fade 1s ease-out forwards" }}
         >
-          <p className="text-2xl md:text-3xl font-cursive text-primary leading-relaxed">
+          <p className="text-2xl md:text-3xl font-cursive text-white leading-relaxed">
             {LOVE_MESSAGE}
           </p>
           <div className="mt-4 flex justify-center gap-2">

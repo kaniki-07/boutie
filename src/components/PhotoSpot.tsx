@@ -3,10 +3,11 @@ import { Heart, ImagePlus } from "lucide-react";
 
 interface PhotoSpotProps {
   index: number;
+  src: string;
 }
 
-const PhotoSpot = ({ index }: PhotoSpotProps) => {
-  const [image, setImage] = useState<string | null>(null);
+const PhotoSpot = ({ index, src }: PhotoSpotProps) => {
+  const [image, setImage] = useState<string | null>(src);
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -42,8 +43,10 @@ const PhotoSpot = ({ index }: PhotoSpotProps) => {
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
         />
       ) : (
-        <div className="w-full h-full bg-secondary/50 flex flex-col items-center justify-center gap-3 
-          transition-colors duration-300 group-hover:bg-secondary/80">
+        <div
+          className="w-full h-full bg-secondary/50 flex flex-col items-center justify-center gap-3 
+          transition-colors duration-300 group-hover:bg-secondary/80"
+        >
           <ImagePlus className="w-10 h-10 text-muted-foreground/60 group-hover:text-primary transition-colors duration-300" />
           <span className="text-sm text-muted-foreground/60 group-hover:text-primary transition-colors duration-300">
             Add photo
@@ -61,7 +64,8 @@ const PhotoSpot = ({ index }: PhotoSpotProps) => {
       <div
         className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
         style={{
-          background: "linear-gradient(90deg, transparent, hsl(var(--valentine-pink) / 0.15), transparent)",
+          background:
+            "linear-gradient(90deg, transparent, hsl(var(--valentine-pink) / 0.15), transparent)",
           backgroundSize: "200% 100%",
           animation: "shimmer 1.5s infinite",
         }}
